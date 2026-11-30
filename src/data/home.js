@@ -3,7 +3,7 @@
 export const HALL_STATS = [
   { icon: 'users', value: '700+', label: 'Boarders' },
   { icon: 'users', value: '80+', label: 'Hall Workers' },
-  { icon: 'building', value: '1959', label: 'Year of Establishment' },
+  { icon: 'building', value: '1954', label: 'Year of Establishment' },
   { icon: 'cap', value: '1000+', label: 'Alumni Network' },
 ]
 
