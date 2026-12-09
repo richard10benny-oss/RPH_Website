@@ -1,7 +1,8 @@
 import { Route, Routes } from 'react-router-dom'
 import RequireAccess from './auth/RequireAccess'
+import ExternalRedirect from './components/ExternalRedirect'
 import Layout from './components/Layout'
-import Complaints from './pages/Complaints'
+import { COMPLAINT_FORM_URL } from './data/site'
 import Funding from './pages/Funding'
 import FundingRequests from './pages/FundingRequests'
 import GalleryCategory from './pages/gallery/GalleryCategory'
@@ -15,7 +16,6 @@ import PostProject from './pages/innovation/PostProject'
 import ProjectDetail from './pages/innovation/ProjectDetail'
 import Legacy from './pages/Legacy'
 import Login from './pages/Login'
-import NewComplaint from './pages/NewComplaint'
 import NotFound from './pages/NotFound'
 import Profile from './pages/Profile'
 import Recruitment from './pages/Recruitment'
@@ -36,8 +36,10 @@ export default function App() {
         <Route path="innovation" element={<Innovation />} />
         <Route path="innovation/projects/:projectId" element={<ProjectDetail />} />
         <Route path="innovation/post" element={guarded('innovation.postProject', <PostProject />)} />
-        <Route path="complaints/new" element={guarded('complaints.create', <NewComplaint />)} />
-        <Route path="complaints" element={guarded('complaints.review', <Complaints />)} />
+        {/* The complaint register is a Google Form. These two routes exist
+            only so old links and bookmarks reach it instead of a 404. */}
+        <Route path="complaints/new" element={<ExternalRedirect to={COMPLAINT_FORM_URL} label="the complaint form" />} />
+        <Route path="complaints" element={<ExternalRedirect to={COMPLAINT_FORM_URL} label="the complaint form" />} />
         <Route path="funding" element={guarded('funding.view', <Funding />)} />
         <Route path="recruitment" element={guarded('recruitment.manage', <Recruitment />)} />
         <Route path="funding-requests" element={guarded('fundingRequests.view', <FundingRequests />)} />

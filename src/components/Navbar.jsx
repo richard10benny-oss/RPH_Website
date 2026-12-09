@@ -49,11 +49,17 @@ export default function Navbar({ onDonate }) {
         </Link>
 
         <nav className={`nav__links${open ? ' is-open' : ''}`} aria-label="Main">
-          {items.map((item) => (
-            <NavLink key={item.to} to={item.to} end={item.to === '/complaints'}>
-              {item.label}
-            </NavLink>
-          ))}
+          {items.map((item) =>
+            item.href ? (
+              <a key={item.href} href={item.href} target="_blank" rel="noopener noreferrer">
+                {item.label}
+              </a>
+            ) : (
+              <NavLink key={item.to} to={item.to}>
+                {item.label}
+              </NavLink>
+            ),
+          )}
         </nav>
 
         <div className="nav__actions">

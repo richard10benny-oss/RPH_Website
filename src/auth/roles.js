@@ -1,5 +1,7 @@
 // Single source of truth for roles, what each role may do, and the navbar.
 
+import { COMPLAINT_FORM_URL } from '../data/site'
+
 export const ROLES = {
   STUDENT: 'student',
   ALUMNI: 'alumni',
@@ -38,18 +40,24 @@ export function can(user, permission) {
 }
 
 // Order follows section 1 of the requirements. Home is the logo.
+//
+// An item has either `to` (an in-app route) or `href` (an external link).
+// The complaint register is external and carries no permission, so every
+// resident can reach it without an account -- which is the point of moving it
+// to a form.
 export const NAV_ITEMS = [
   { to: '/hall-council', label: 'Hall Council' },
   { to: '/our-legacy', label: 'Our Legacy' },
   { to: '/gallery', label: 'Gallery' },
   { to: '/innovation', label: 'Innovation' },
-  // Reviewers file complaints from a toggle on the Complaints page instead.
-  { to: '/complaints/new', label: 'New Complaint', permission: 'complaints.create', hideWith: 'complaints.review' },
-  { to: '/complaints', label: 'Complaints', permission: 'complaints.review' },
+  { href: COMPLAINT_FORM_URL, label: 'File a Complaint' },
   { to: '/funding', label: 'Funding', permission: 'funding.view' },
   { to: '/recruitment', label: 'Recruitment', permission: 'recruitment.manage' },
   { to: '/funding-requests', label: 'Funding Requests', permission: 'fundingRequests.view' },
 ]
+
+// Stable key for an item whether it is internal or external.
+export const navKey = (item) => item.to ?? item.href
 
 export function navItemsFor(user) {
   return NAV_ITEMS.filter((item) => can(user, item.permission) && !(item.hideWith && can(user, item.hideWith)))

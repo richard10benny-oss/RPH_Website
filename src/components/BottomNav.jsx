@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
-import { navItemsFor, ROLE_LABELS } from '../auth/roles'
+import { navItemsFor, navKey, ROLE_LABELS } from '../auth/roles'
 import { useAuth } from '../auth/useAuth'
 import { useProfile } from '../features/profile/useProfile'
 import Icon from './Icon'
@@ -15,12 +15,12 @@ const TABS = [
 
 const ICONS = {
   '/hall-council': 'users',
-  '/complaints/new': 'clipboard',
-  '/complaints': 'clipboard',
   '/funding': 'heart',
   '/recruitment': 'briefcase',
   '/funding-requests': 'handshake',
 }
+
+const COMPLAINT_ICON = 'clipboard'
 
 // Phone-only tab bar, frosted like the header. "Menu" opens a sheet with the
 // remaining pages for the signed-in role and the account actions.
@@ -44,8 +44,8 @@ export default function BottomNav({ onDonate }) {
   }, [open])
 
   const tabPaths = TABS.map((t) => t.to)
-  const more = navItemsFor(user).filter((i) => !tabPaths.includes(i.to))
-  const moreActive = more.some((i) => pathname.startsWith(i.to))
+  const more = navItemsFor(user).filter((i) => !tabPaths.includes(navKey(i)))
+  const moreActive = more.some((i) => i.to && pathname.startsWith(i.to))
 
   return (
     <>
@@ -88,11 +88,18 @@ export default function BottomNav({ onDonate }) {
               )}
               <ul className="sheet__list">
                 {more.map((item) => (
-                  <li key={item.to}>
-                    <NavLink to={item.to} end={item.to === '/complaints'}>
-                      <Icon name={ICONS[item.to] ?? 'arrow'} size={20} />
-                      {item.label}
-                    </NavLink>
+                  <li key={navKey(item)}>
+                    {item.href ? (
+                      <a href={item.href} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>
+                        <Icon name={COMPLAINT_ICON} size={20} />
+                        {item.label}
+                      </a>
+                    ) : (
+                      <NavLink to={item.to}>
+                        <Icon name={ICONS[item.to] ?? 'arrow'} size={20} />
+                        {item.label}
+                      </NavLink>
+                    )}
                   </li>
                 ))}
               </ul>

@@ -8,30 +8,56 @@ Requirements and progress are tracked in [docs/CHANGES.md](docs/CHANGES.md).
 
 ```bash
 npm install
-npm run dev      # http://localhost:5173, test accounts enabled
-npm run build    # production build in dist/, test accounts excluded
+cp .env.example .env.local   # then fill in the two Supabase values
+npm run dev      # http://localhost:5173
+npm run build    # production build in dist/
 npm run lint
 ```
 
-## Test accounts
+## Authentication
 
-Login is local for now: there is no backend yet. The four test accounts live in
-`src/auth/testAccounts.js` and are only bundled when `VITE_ENABLE_TEST_ACCOUNTS=true`.
+Sign-in is Google OAuth through Supabase. There are no passwords and no accounts
+in this repository.
 
-- `npm run dev` reads `.env.development`, which turns the flag on.
-- `npm run build` runs in production mode, so the accounts are replaced by an empty list
-  (`src/auth/noAccounts.js`) and the passwords never reach `dist/`.
-- To build a staging copy with the accounts: `VITE_ENABLE_TEST_ACCOUNTS=true npm run build`.
-  Do not deploy that build publicly.
+Two environment variables are required (see `.env.example`):
 
-| Role         | Email                  | Password |
-|--------------|------------------------|----------|
-| student      | test.student@test.com  | 12345678 |
-| alumni       | test.alumini@test.com  | 12345678 |
-| hall_council | test.hc@test.com       | 12345678 |
-| warden       | test.warden@test.com   | 12345678 |
+| Variable | What it is |
+|---|---|
+| `VITE_SUPABASE_URL` | Project URL, e.g. `https://xxxx.supabase.co` |
+| `VITE_SUPABASE_ANON_KEY` | Publishable / anon key |
 
-Every account lands on Home after logging in.
+Both are compiled into the browser bundle -- that is what the `VITE_` prefix
+means -- and both are safe to publish. The publishable key identifies the
+project and grants nothing; access is decided by row level security in the
+database. **Never** give a `VITE_` prefix to the `service_role` key: it bypasses
+every policy.
+
+Without these variables the app still builds and the public pages work; the
+login button reports that sign-in is not configured.
+
+### Who can sign in
+
+Only IIT Kharagpur addresses -- `@kgpian.iitkgp.ac.in` (students) and
+`@iitkgp.ac.in` (staff). This is enforced by a database trigger
+(`handle_new_user` in `supabase/migrations/0001_init.sql`), not by this
+frontend, so it cannot be bypassed by calling the API directly. A rejected
+account is never created at all.
+
+Everyone signs up as `student`. Promotion to `hall_council` or `warden` is a
+manual SQL statement run with the service-role key, so no one can elevate
+themselves:
+
+```sql
+update public.profiles set role = 'hall_council'
+where id = (select id from auth.users where email = 'someone@kgpian.iitkgp.ac.in');
+```
+
+### Database
+
+Schema and policies are in `supabase/migrations/0001_init.sql`. The adversarial
+RLS tests in `supabase/tests/` run against a plain Postgres instance and assert
+that students cannot escalate their role, read each other's data, publish
+notices or self-approve a project. Run them after any policy change.
 
 ## Roles and access
 

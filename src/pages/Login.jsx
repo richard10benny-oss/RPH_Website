@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { Navigate, useNavigate } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { Navigate } from 'react-router-dom'
 import { LANDING_PATH } from '../auth/roles'
 import { useAuth } from '../auth/useAuth'
 import Icon from '../components/Icon'
@@ -8,24 +8,43 @@ import { img } from '../data/images'
 import { SITE } from '../data/site'
 import './Login.css'
 
+// Supabase reports OAuth failures back on the redirect, in the query string or
+// the hash depending on the stage that failed. The signup trigger's rejection
+// of a non-institute address arrives here as a server_error, so it is caught
+// and rephrased rather than shown raw.
+function oauthError() {
+  const fromQuery = new URLSearchParams(window.location.search)
+  const fromHash = new URLSearchParams(window.location.hash.replace(/^#/, ''))
+  const code = fromQuery.get('error') ?? fromHash.get('error')
+  if (!code) return ''
+
+  const detail = (fromQuery.get('error_description') ?? fromHash.get('error_description') ?? '').toLowerCase()
+  if (detail.includes('kharagpur') || detail.includes('limited')) {
+    return 'That account is not an IIT Kharagpur address. Please sign in with your institute Google account.'
+  }
+  if (code === 'access_denied') return 'Sign-in was cancelled.'
+  return 'Sign-in did not complete. Please try again.'
+}
+
 export default function Login() {
-  const { user, login, loginAvailable } = useAuth()
-  const navigate = useNavigate()
-  const [email, setEmail] = useState('')
-  const [password, setPassword] = useState('')
-  const [showPassword, setShowPassword] = useState(false)
-  const [error, setError] = useState('')
+  const { user, loading, error, setError, signIn, loginAvailable } = useAuth()
+  const [busy, setBusy] = useState(false)
+
+  useEffect(() => {
+    const message = oauthError()
+    if (message) {
+      setError(message)
+      // Clear the error params so a refresh does not re-show a stale message.
+      window.history.replaceState({}, '', '/login')
+    }
+  }, [setError])
 
   if (user) return <Navigate to={LANDING_PATH} replace />
 
-  const submit = (e) => {
-    e.preventDefault()
-    const signedIn = login(email, password)
-    if (!signedIn) {
-      setError('Email or password is incorrect.')
-      return
-    }
-    navigate(LANDING_PATH, { replace: true })
+  const start = async () => {
+    setBusy(true)
+    await signIn()
+    setBusy(false)
   }
 
   return (
@@ -45,42 +64,31 @@ export default function Login() {
       </div>
 
       <div className="login__panel">
-        <form className="login__form rise" style={{ '--i': 1 }} onSubmit={submit} noValidate>
+        <div className="login__form rise" style={{ '--i': 1 }}>
           <h1>Log in</h1>
-          <p className="muted">For residents, hall council, alumni and the warden.</p>
-          {!loginAvailable && <p className="pending">Sign-in is not set up on this build yet.</p>}
+          <p className="muted">
+            Sign in with your IIT Kharagpur Google account. Residents, hall council and the warden
+            all use the same button.
+          </p>
 
-          <div className="login__field">
-            <label htmlFor="email">Email</label>
-            <div className="login__input">
-              <Icon name="mail" size={17} />
-              <input id="email" type="email" autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} required />
-            </div>
-          </div>
-
-          <div className="login__field">
-            <label htmlFor="password">Password</label>
-            <div className="login__input">
-              <Icon name="lock" size={17} />
-              <input
-                id="password"
-                type={showPassword ? 'text' : 'password'}
-                autoComplete="current-password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                required
-              />
-              <button type="button" className="login__toggle" onClick={() => setShowPassword((v) => !v)} aria-pressed={showPassword}>
-                {showPassword ? 'Hide' : 'Show'}
-              </button>
-            </div>
-          </div>
+          {!loginAvailable && <p className="pending">Sign-in is not configured on this build yet.</p>}
 
           {error && <p className="form-error login__error" role="alert">{error}</p>}
-          <button type="submit" className="btn login__submit" disabled={!loginAvailable}>
-            Log in <Icon name="arrow" size={16} />
+
+          <button
+            type="button"
+            className="btn login__google"
+            onClick={start}
+            disabled={!loginAvailable || busy || loading}
+          >
+            <Icon name="mail" size={17} />
+            {busy ? 'Opening Google…' : 'Continue with Google'}
           </button>
-        </form>
+
+          <p className="muted login__note">
+            You do not need an account to read notices, browse the gallery or file a complaint.
+          </p>
+        </div>
       </div>
     </section>
   )
