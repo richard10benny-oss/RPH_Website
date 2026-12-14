@@ -1,33 +1,44 @@
-// Figures below are copied from the homepage reference image in the PDF.
-// TODO(Q3): confirm each figure with the hall office before launch.
-export const HALL_STATS = [
-  { icon: 'users', value: '700+', label: 'Boarders' },
-  { icon: 'users', value: '80+', label: 'Hall Workers' },
-  { icon: 'building', value: '1954', label: 'Year of Establishment' },
-  { icon: 'cap', value: '1000+', label: 'Alumni Network' },
-]
+import { GC_MEDALS } from './gcResults'
 
+// EMPTY SLOT -- awaiting the hall office.
+// Nothing here is published until someone confirms it. The figures that used
+// to sit here (700+ boarders, 80+ hall workers, 1000+ alumni) were copied from
+// a mockup and were never verified, so they are gone rather than guessed at.
+// The year of establishment, 1954, IS verified -- it is on the hall plaque --
+// and can go back the moment the rest are confirmed.
+//
+// Shape: { icon, value, label }
+//   icon: one of users | building | cap | trophy
+// Example once confirmed:
+//   { icon: 'building', value: '1954', label: 'Year of Establishment' },
+export const HALL_STATS = []
+
+// VERIFIED. Source: the Technology Students' Gymkhana's own published GC
+// results, https://gymkhana.iitkgp.ac.in/results/gc -- see gcResults.js for
+// how these were derived and what they do and do not cover.
+//
+// These replace the earlier Illumination 12/9/8 and Rangoli 10/7/6 figures,
+// which came from a mockup. The Gymkhana publishes no Illumination or Rangoli
+// results at all, so those can only come from the hall's own records.
 export const MEDAL_TALLY = [
-  { event: 'Illumination', icon: 'diya', gold: 12, silver: 9, bronze: 8 },
-  { event: 'Rangoli', icon: 'flower', gold: 10, silver: 7, bronze: 6 },
-  { event: 'General Championship', icon: 'trophy', gold: 8, silver: 11, bronze: 9 },
+  { event: 'Sports & Games', icon: 'trophy', ...GC_MEDALS['Sports & Games'] },
+  { event: 'Social & Cultural', icon: 'flower', ...GC_MEDALS['Social & Cultural'] },
+  { event: 'Technology', icon: 'code', ...GC_MEDALS.Technology },
 ]
 
 export const NOTICE_CATEGORIES = ['All', 'General', 'Events', 'Academics', 'Mess', 'Maintenance']
 
-// Sample notices copied from the homepage reference. Replace with real notices.
-export const NOTICES = [
-  { id: 'n1', day: '06', month: 'Oct', category: 'General', title: 'Hall Meeting', text: 'General hall meeting on 8th Oct, 7 PM at Common Room.', sample: true },
-  { id: 'n2', day: '04', month: 'Oct', category: 'Mess', title: 'Mess Menu Update', text: 'Revised mess menu will be effective from 7th Oct.', sample: true },
-  { id: 'n3', day: '02', month: 'Oct', category: 'Events', title: 'Sports Trials', text: 'Trials for Inter-Hall Sports (Football & Cricket) on 10th Oct.', sample: true },
-  { id: 'n4', day: '28', month: 'Sep', category: 'Maintenance', title: 'Maintenance Notice', text: 'Water supply may be interrupted on 30th Sep due to scheduled maintenance.', sample: true },
-]
+// EMPTY SLOT -- awaiting the hall council.
+// Shape: { id, day: 'DD', month: 'Mon', category, title, text }
+// `category` must be one of NOTICE_CATEGORIES above.
+export const NOTICES = []
 
-// TODO: hall events for the calendar. Format: { date: 'YYYY-MM-DD', title, place }
+// EMPTY SLOT -- awaiting the hall council.
+// Shape: { date: 'YYYY-MM-DD', title, place }
 export const HALL_EVENTS = []
 
-// TODO(Q4): messages and the warden's name were not supplied.
-export const REFLECTIONS = [
-  { heading: 'Message from the Warden', name: null, role: 'Warden, R.P. Hall of Residence', message: null },
-  { heading: 'Message from the Hall President', name: 'Sreenived Ajith', role: 'Hall President', message: null },
-]
+// EMPTY SLOT -- awaiting the warden and the Hall President.
+// The section stays out of the page until a real message arrives; an empty
+// quote card with "Message to be added" is worse than no section at all.
+// Shape: { heading, name, role, message }
+export const REFLECTIONS = []

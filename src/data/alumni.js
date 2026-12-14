@@ -1,7 +1,22 @@
-// TODO(Q5): no alumni profiles were supplied. The entries below use the
-// placeholder template shown in the PDF (page 7 and 17). Replace them with
-// real profiles: { name, degree, department, batch, position, organization,
-// achievements: [], message, photo }.
+// EMPTY SLOT -- awaiting the GS Alumni Affairs.
+//
+// The twelve entries that used to sit here were a repeated template from the
+// design mockup ("Alumnus Name", "Position", "Organization") and rendered as
+// twelve identical cards. Gone rather than shown.
+//
+// Shape of a real entry:
+//   {
+//     era: one of the ALUMNI_ERAS ids below,
+//     name, degree, department, batch,
+//     position, organization,
+//     achievements: [],          // short lines, omit rather than invent
+//     message: '',               // optional, to current residents
+//     photo: null,               // file key in public/images, or null for initials
+//   }
+//
+// Note on photos: do not use a picture found on the web. Ask the alumnus, or
+// leave `photo` null and the card shows their initials.
+
 export const ALUMNI_ERAS = [
   { id: 'all', label: 'All eras' },
   { id: '1970-1999', label: '1970s–1990s' },
@@ -9,20 +24,4 @@ export const ALUMNI_ERAS = [
   { id: '2011-present', label: '2011–Present' },
 ]
 
-const template = (era) => ({
-  placeholder: true,
-  era,
-  name: 'Alumnus Name',
-  degree: 'B.Tech',
-  department: 'Department',
-  batch: 'YYYY',
-  position: 'Position',
-  organization: 'Organization',
-  achievements: ['Add major achievement', 'Add major achievement'],
-  message: 'Optional message to current residents.',
-  photo: null,
-})
-
-const ERAS_IN_ORDER = ['1970-1999', '2000-2010', '2011-present']
-
-export const ALUMNI = ERAS_IN_ORDER.flatMap((era) => Array.from({ length: 4 }, () => template(era)))
+export const ALUMNI = []

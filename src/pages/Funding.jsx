@@ -147,7 +147,7 @@ export default function Funding() {
           <div className="grid grid--4">
             {INITIATIVES.map((it) => (
               <article key={it.id} className="card initiative lift">
-                <img src={img(it.image)} alt="" className="cover" loading="lazy" />
+                {img(it.image) && <img src={img(it.image)} alt="" className="cover" loading="lazy" />}
                 <div className="card-body stack">
                   <div className="chips">
                     <span className="chip chip--maroon">{it.status}</span>
@@ -178,7 +178,7 @@ export default function Funding() {
             <div className="needs">
               {FUNDING_NEEDS.map((n) => (
                 <article key={n.id} className="card need lift">
-                  <img src={img(n.image)} alt="" className="cover" loading="lazy" />
+                  {img(n.image) && <img src={img(n.image)} alt="" className="cover" loading="lazy" />}
                   <div className="card-body stack">
                     <h3>{n.title} {n.sample && <SampleTag />}</h3>
                     <p className="muted small">{n.about}</p>

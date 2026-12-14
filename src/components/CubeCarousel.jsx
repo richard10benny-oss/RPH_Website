@@ -118,7 +118,7 @@ export default function CubeCarousel({ items, active, onActive, label, interval 
                 aria-hidden={!isActive}
                 onClick={() => !isActive && !drag.current?.moved && onActive(i)}
               >
-                <img src={item.image} alt="" draggable="false" />
+                {item.image ? <img src={item.image} alt="" draggable="false" /> : <span className="cube__face-empty" aria-hidden="true" />}
                 <div className="cube__caption">
                   <div>
                     <h2>{item.title}</h2>

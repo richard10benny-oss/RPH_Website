@@ -3,7 +3,6 @@ import { can } from '../auth/roles'
 import { useAuth } from '../auth/useAuth'
 import CountUp from '../components/CountUp'
 import Icon from '../components/Icon'
-import Pending from '../components/Pending'
 import PortraitCard from '../components/PortraitCard'
 import ProfileFeature from '../components/ProfileFeature'
 import Rail from '../components/Rail'
@@ -66,6 +65,7 @@ export default function Home() {
         </a>
       </section>
 
+      {HALL_STATS.length > 0 && (
       <div className="container" id="home-stats">
         <Reveal as="dl" className="stats card" variant="zoom">
           {HALL_STATS.map((s) => (
@@ -77,6 +77,7 @@ export default function Home() {
           ))}
         </Reveal>
       </div>
+      )}
 
       {(showNotices || showEvents) && (
         <section className="section section--ivory">
@@ -126,6 +127,7 @@ export default function Home() {
       </section>
 
 
+      {REFLECTIONS.length > 0 && (
       <section className="section">
         <div className="container">
           <SectionHead icon="users" title="Reflections from the Fraternity" text="Thoughts, guidance and experiences from our community." />
@@ -136,17 +138,19 @@ export default function Home() {
                   quote
                   name={r.name}
                   heading={r.heading}
-                  title={r.name ?? 'Name to be added'}
+                  title={r.name}
                   footer={<p className="muted small">{r.role}</p>}
                 >
-                  {r.message ? <p>{r.message}</p> : <Pending>Message to be added.</Pending>}
+                  <p>{r.message}</p>
                 </ProfileFeature>
               </Reveal>
             ))}
           </div>
         </div>
       </section>
+      )}
 
+      {ALUMNI.length > 0 && (
       <section className="section section--band">
         <div className="container">
           <SectionHead
@@ -168,6 +172,7 @@ export default function Home() {
           </Reveal>
         </div>
       </section>
+      )}
     </>
   )
 }

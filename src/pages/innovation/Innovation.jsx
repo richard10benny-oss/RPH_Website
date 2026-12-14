@@ -148,7 +148,7 @@ export default function Innovation() {
             {BUILD_AREAS.map((a, i) => (
               <Reveal key={a.id} delay={i * 80}>
                 <button type="button" className="build card lift" onClick={() => pickArea(a.id)}>
-                  <img src={img(a.image)} alt="" className="cover" loading="lazy" />
+                  {img(a.image) && <img src={img(a.image)} alt="" className="cover" loading="lazy" />}
                   <span className="build__icon"><Icon name={a.icon} size={18} /></span>
                   <span className="build__body">
                     <span className="build__title">{a.title}</span>

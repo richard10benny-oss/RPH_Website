@@ -8,44 +8,43 @@ export const GALLERY_YEARS = [
   { id: 'earlier', label: 'Earlier' },
 ]
 
-// TODO: every photo below is a sample stand-in. Replace with hall photos,
-// grouped by year: { [yearId]: ['file-key', ...] } (files in public/images).
+// ALBUM SLOTS. Every photo that used to be listed here was a stand-in from
+// Wikimedia Commons -- rangoli from Roorkee, football from elsewhere in West
+// Bengal, a stock drone -- and none of it showed this hall. All removed.
+//
+// The albums themselves stay so photos can be dropped in per year:
+//   photos: {}
+// Put the files in public/images and list their keys. A `cover` is the album
+// thumbnail; null means the album shows as empty until photos arrive.
 export const CATEGORIES = [
   {
     id: 'illumination',
     title: 'Illumination',
     theme: 'Light • Togetherness • RP Hall',
-    cover: 'illu-4',
+    cover: null,
     kind: 'years',
-    photos: {
-      '2025-26': ['illu-4', 'illu-1', 'illu-2', 'illu-3', 'illu-5'],
-      '2024-25': ['illu-prep', 'illu-chatai'],
-      '2023-24': ['illu-prep-2'],
-    },
+    photos: {},
   },
   {
     id: 'rangoli',
     title: 'Rangoli',
     theme: 'Colour • Patterns • RP Hall',
-    cover: 'rangoli-3',
+    cover: null,
     kind: 'years',
-    photos: {
-      '2025-26': ['rangoli-3', 'rangoli-1', 'rangoli-4'],
-      '2024-25': ['rangoli-2', 'rangoli-5'],
-    },
+    photos: {},
   },
   {
     id: 'general-championship',
     title: 'General Championship',
     theme: 'Sport • Teamwork • RP Hall',
-    cover: 'football',
+    cover: null,
     kind: 'sports',
   },
   {
     id: 'alumni-meet',
     title: 'Alumni Meet',
     theme: 'Batches • Reunion • RP Hall',
-    cover: 'kgp-main',
+    cover: null,
     kind: 'years',
     photos: {},
   },
@@ -53,26 +52,25 @@ export const CATEGORIES = [
     id: 'hall-activities',
     title: 'Other Hall Activities',
     theme: 'Festivals • Drives • RP Hall',
-    cover: 'janmashtami',
+    cover: null,
     kind: 'events',
   },
 ]
 
 export const GC_SPORTS = [
-  { id: 'football', title: 'Football', cover: 'football', photos: { '2025-26': ['football', 'football-2'] } },
-  { id: 'cricket', title: 'Cricket', cover: 'cricket', photos: { earlier: ['cricket'] } },
-  { id: 'basketball', title: 'Basketball', cover: 'basketball', photos: { '2025-26': ['basketball'] } },
-  { id: 'athletics', title: 'Athletics', cover: 'athletics', photos: { '2024-25': ['athletics'] } },
-  { id: 'table-tennis', title: 'Table Tennis', cover: 'table-tennis', photos: { earlier: ['table-tennis'] } },
-  { id: 'badminton', title: 'Badminton', cover: 'badminton', photos: { '2025-26': ['badminton'] } },
-  { id: 'volleyball', title: 'Volleyball', cover: 'volleyball', photos: { '2024-25': ['volleyball'] } },
-  { id: 'other-events', title: 'Other Events', cover: 'kgp-src', photos: {} },
+  { id: 'football', title: 'Football', cover: null, photos: {} },
+  { id: 'cricket', title: 'Cricket', cover: null, photos: {} },
+  { id: 'basketball', title: 'Basketball', cover: null, photos: {} },
+  { id: 'athletics', title: 'Athletics', cover: null, photos: {} },
+  { id: 'table-tennis', title: 'Table Tennis', cover: null, photos: {} },
+  { id: 'badminton', title: 'Badminton', cover: null, photos: {} },
+  { id: 'volleyball', title: 'Volleyball', cover: null, photos: {} },
+  { id: 'other-events', title: 'Other Events', cover: null, photos: {} },
 ]
 
-// Event names from the PDF text and reference. TODO: add the rest of the
-// hall's events and their photos.
+// Event slots. Names are real hall events; photos empty until supplied.
 export const HALL_ACTIVITIES = [
-  { id: 'janmashtami', title: 'Janmashtami', photos: { '2025-26': ['janmashtami', 'janmashtami-2'] } },
+  { id: 'janmashtami', title: 'Janmashtami', photos: {} },
   { id: 'sweet-eating-competition', title: 'Sweet Eating Competition', photos: {} },
   { id: 'cleaning-drive', title: 'Cleaning Drive', photos: {} },
 ]
@@ -93,15 +91,7 @@ export function allPhotos(photos = {}) {
   return Object.values(photos).flat()
 }
 
-export const HIGHLIGHTS = [
-  { key: 'illu-4', caption: 'Illumination', size: 'big' },
-  { key: 'rangoli-3', caption: 'Rangoli' },
-  { key: 'football', caption: 'General Championship', size: 'tall' },
-  { key: 'illu-1', caption: 'Illumination' },
-  { key: 'janmashtami-2', caption: 'Janmashtami', size: 'wide' },
-  { key: 'rangoli-1', caption: 'Rangoli' },
-  { key: 'basketball', caption: 'General Championship' },
-  { key: 'illu-5', caption: 'Illumination', size: 'wide' },
-  { key: 'volleyball', caption: 'General Championship' },
-  { key: 'rangoli-4', caption: 'Rangoli' },
-]
+// EMPTY SLOT -- the gallery landing collage.
+// Shape: { key, caption, size?: 'big'|'tall'|'wide' }
+// `key` is a file in public/images. Empty until hall photos arrive.
+export const HIGHLIGHTS = []

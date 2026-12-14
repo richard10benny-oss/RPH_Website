@@ -44,7 +44,7 @@ function Memories() {
 
       {open && (
         <Modal onClose={() => setOpen(null)} label={open.title}>
-          <img src={open.image} alt="" className="modal-photo" />
+          {open.image && <img src={open.image} alt="" className="modal-photo" />}
           <div className="modal__body stack">
             <h2>{open.title}</h2>
             <p className="muted small">{open.theme}</p>

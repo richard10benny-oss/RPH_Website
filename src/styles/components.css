@@ -91,6 +91,14 @@
     opacity 0.7s ease;
 }
 
+/* A category with no photo yet: a quiet tinted face rather than a broken
+   image. Disappears automatically once a photo key is set in the data. */
+.cube__face-empty {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(150deg, var(--cream), var(--taupe));
+}
+
 .cube__face::after {
   content: '';
   position: absolute;
