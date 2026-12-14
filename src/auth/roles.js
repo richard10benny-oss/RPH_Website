@@ -19,8 +19,19 @@ export const ROLE_LABELS = {
 const { STUDENT, ALUMNI, HALL_COUNCIL, WARDEN } = ROLES
 
 export const PERMISSIONS = {
-  'notices.view': [STUDENT],
-  'events.view': [STUDENT],
+  // Notices and events are PUBLIC -- they carry no permission at all and are
+  // not listed here. They are the hall's announcements; requiring an account
+  // to read them would defeat the point, and the database policies already
+  // allow anonymous reads.
+
+  // Managing them is staff work.
+  'notices.manage': [HALL_COUNCIL, WARDEN],
+  'events.manage': [HALL_COUNCIL, WARDEN],
+
+  // Filing a complaint needs an account. The Google Form checks for an
+  // institute address but cannot tell an R.P. resident from any other IIT
+  // Kharagpur student, so the gate is here instead.
+  'complaints.file': [STUDENT, HALL_COUNCIL, WARDEN],
   'complaints.create': [STUDENT, HALL_COUNCIL],
   'complaints.review': [HALL_COUNCIL, WARDEN],
   'innovation.postProject': [STUDENT, HALL_COUNCIL],
@@ -50,7 +61,7 @@ export const NAV_ITEMS = [
   { to: '/our-legacy', label: 'Our Legacy' },
   { to: '/gallery', label: 'Gallery' },
   { to: '/innovation', label: 'Innovation' },
-  { href: COMPLAINT_FORM_URL, label: 'File a Complaint' },
+  { href: COMPLAINT_FORM_URL, label: 'File a Complaint', permission: 'complaints.file' },
   { to: '/funding', label: 'Funding', permission: 'funding.view' },
   { to: '/recruitment', label: 'Recruitment', permission: 'recruitment.manage' },
   { to: '/funding-requests', label: 'Funding Requests', permission: 'fundingRequests.view' },

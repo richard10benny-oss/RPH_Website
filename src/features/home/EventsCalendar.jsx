@@ -1,6 +1,9 @@
 import { useMemo, useState } from 'react'
+import { can } from '../../auth/roles'
+import { useAuth } from '../../auth/useAuth'
 import Icon from '../../components/Icon'
-import { HALL_EVENTS } from '../../data/home'
+import { deleteRow, useTable } from '../../lib/useTable'
+import EventComposer from './EventComposer'
 
 const WEEKDAYS = ['M', 'T', 'W', 'T', 'F', 'S', 'S']
 const WEEKDAY_NAMES = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
@@ -11,6 +14,11 @@ const pad = (n) => String(n).padStart(2, '0')
 const iso = (y, m, d) => `${y}-${pad(m + 1)}-${pad(d)}`
 
 export default function EventsCalendar() {
+  const { user } = useAuth()
+  const manage = can(user, 'events.manage')
+  const [composing, setComposing] = useState(null)
+  // Public read: the database policy allows anonymous selects on events.
+  const { rows: HALL_EVENTS, reload } = useTable('events', { order: 'date', ascending: true })
   const [today] = useState(() => new Date())
   const todayIso = iso(today.getFullYear(), today.getMonth(), today.getDate())
   const [cursor, setCursor] = useState(() => new Date(today.getFullYear(), today.getMonth(), 1))
@@ -54,7 +62,13 @@ export default function EventsCalendar() {
             <span>{monthName.format(today)} {today.getFullYear()}</span>
           </span>
         </div>
-        <span className="cal__badge"><Icon name="calendar" size={14} /> Hall Events</span>
+        {manage ? (
+          <button type="button" className="cal__badge cal__badge--action" onClick={() => setComposing({ date: selected })}>
+            <Icon name="plus" size={14} /> Add event
+          </button>
+        ) : (
+          <span className="cal__badge"><Icon name="calendar" size={14} /> Hall Events</span>
+        )}
       </header>
 
       <div className="cal__nav">
@@ -108,12 +122,25 @@ export default function EventsCalendar() {
         {dayEvents.length ? (
           <ul>
             {dayEvents.map((e) => (
-              <li key={e.title}>
+              <li key={e.id ?? e.title}>
                 <span className="cal__dot" aria-hidden="true" />
                 <span>
                   <strong>{e.title}</strong>
                   {e.place && <em>{e.place}</em>}
                 </span>
+                {manage && (
+                  <button
+                    type="button"
+                    className="icon-btn"
+                    aria-label={`Remove ${e.title}`}
+                    onClick={async () => {
+                      const { error } = await deleteRow('events', e.id)
+                      if (!error) reload()
+                    }}
+                  >
+                    <Icon name="trash" size={14} />
+                  </button>
+                )}
               </li>
             ))}
           </ul>
@@ -129,6 +156,17 @@ export default function EventsCalendar() {
         <span>{monthCount ? `${monthCount} event${monthCount > 1 ? 's' : ''} this month` : 'No events added this month'}</span>
         <button type="button" className="cal__today-btn" onClick={goToday}>Today</button>
       </footer>
+
+      {composing && (
+        <EventComposer
+          date={composing.date}
+          onClose={() => setComposing(null)}
+          onSaved={() => {
+            setComposing(null)
+            reload()
+          }}
+        />
+      )}
     </section>
   )
 }

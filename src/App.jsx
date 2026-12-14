@@ -36,10 +36,19 @@ export default function App() {
         <Route path="innovation" element={<Innovation />} />
         <Route path="innovation/projects/:projectId" element={<ProjectDetail />} />
         <Route path="innovation/post" element={guarded('innovation.postProject', <PostProject />)} />
-        {/* The complaint register is a Google Form. These two routes exist
-            only so old links and bookmarks reach it instead of a 404. */}
-        <Route path="complaints/new" element={<ExternalRedirect to={COMPLAINT_FORM_URL} label="the complaint form" />} />
-        <Route path="complaints" element={<ExternalRedirect to={COMPLAINT_FORM_URL} label="the complaint form" />} />
+        {/* The complaint register is a Google Form. These routes exist so old
+            links and bookmarks reach it instead of a 404 -- and they are
+            GUARDED, because the form checks for an institute address but
+            cannot tell an R.P. resident from any other KGP student. Hiding the
+            nav item is not enough; anyone can type the URL. */}
+        <Route
+          path="complaints/new"
+          element={guarded('complaints.file', <ExternalRedirect to={COMPLAINT_FORM_URL} label="the complaint form" />)}
+        />
+        <Route
+          path="complaints"
+          element={guarded('complaints.file', <ExternalRedirect to={COMPLAINT_FORM_URL} label="the complaint form" />)}
+        />
         <Route path="funding" element={guarded('funding.view', <Funding />)} />
         <Route path="recruitment" element={guarded('recruitment.manage', <Recruitment />)} />
         <Route path="funding-requests" element={guarded('fundingRequests.view', <FundingRequests />)} />

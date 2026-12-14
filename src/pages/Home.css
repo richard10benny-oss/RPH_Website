@@ -247,6 +247,12 @@
   padding: 12px 16px;
 }
 
+/* Staff see two more controls, so the row needs a column for them rather
+   than letting them wrap onto a line of their own. */
+.notice--managed {
+  grid-template-columns: auto auto 1fr auto auto;
+}
+
 .notice__date {
   display: grid;
   justify-items: center;

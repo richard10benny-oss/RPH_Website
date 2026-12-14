@@ -504,3 +504,53 @@
 .hero-glass--compact p {
   margin-top: 8px;
 }
+
+/* ---------------------------------------------------------------------------
+   Staff controls on notices and the events calendar. Rendered only for
+   hall council and warden; everyone else never sees these.
+   --------------------------------------------------------------------------- */
+
+.notice__tools {
+  display: flex;
+  gap: 0.25rem;
+  margin-left: 0.4rem;
+}
+
+.notice__tools .icon-btn,
+.cal__detail .icon-btn {
+  color: var(--muted);
+}
+
+.notice__tools .icon-btn:hover,
+.cal__detail .icon-btn:hover {
+  color: var(--brick);
+  background: var(--cream);
+}
+
+.cal__detail li .icon-btn {
+  margin-left: auto;
+}
+
+/* The "Add event" affordance sits where the static badge normally is, so it
+   keeps the same shape rather than shifting the header for staff. */
+.cal__badge--action {
+  cursor: pointer;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.cal__badge--action:hover {
+  background: var(--brick);
+  border-color: var(--brick);
+  color: #fff;
+}
+
+.modal__actions {
+  display: flex;
+  gap: 0.6rem;
+  justify-content: flex-end;
+  margin-top: 0.6rem;
+}

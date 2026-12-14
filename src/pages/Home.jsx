@@ -1,6 +1,4 @@
 import { Link } from 'react-router-dom'
-import { can } from '../auth/roles'
-import { useAuth } from '../auth/useAuth'
 import CountUp from '../components/CountUp'
 import Icon from '../components/Icon'
 import PortraitCard from '../components/PortraitCard'
@@ -37,9 +35,6 @@ function SectionHead({ icon, title, text, action }) {
 }
 
 export default function Home() {
-  const { user } = useAuth()
-  const showNotices = can(user, 'notices.view')
-  const showEvents = can(user, 'events.view')
 
   return (
     <>
@@ -79,14 +74,14 @@ export default function Home() {
       </div>
       )}
 
-      {(showNotices || showEvents) && (
-        <section className="section section--ivory">
-          <Reveal className="container home-board">
-            {showNotices && <NoticeBoard />}
-            {showEvents && <EventsCalendar />}
-          </Reveal>
-        </section>
-      )}
+      {/* Public. Notices and events are the hall's announcements -- an account
+          is needed to POST one, never to read one. */}
+      <section className="section section--ivory">
+        <Reveal className="container home-board">
+          <NoticeBoard />
+          <EventsCalendar />
+        </Reveal>
+      </section>
 
       <section className="section">
         <div className="container">
